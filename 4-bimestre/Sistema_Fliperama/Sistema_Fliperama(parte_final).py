@@ -4,7 +4,7 @@ DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
 - Ferramenta 1: Gemini (Google)
 - Ferramenta 2: Visual Studio Code (Auto Complete)
 - Etapa: Desenvolvimento e redução de partes inúteis do código.
-- Finalidade: Auxílio no código de salvamento em JSON, estruturação das funções que usam JSON, e testes para que o código funcione.
+- Finalidade: Auxílio no código de salvamento em JSON, estruturação das funções que usam JSON, entrar com o usuário, e testes para que o código funcione.
 - Validação: Código analisado, testado e validado por mim.
 ==========================================================
 """
@@ -52,13 +52,19 @@ def cadastrar_usuario():
     if dinheiro <= 0:
         print("Quantidade inválida")
         return
+    
+    senha = input("Digite sua senha: ")
+    if senha is None:
+        print("Quantidade inválida")
+        return
 
     pessoa = {
         "usuario": usuario,
         "idade": idade,
         "dinheiro": dinheiro,
         "tokens": 0,
-        "horas": 0
+        "horas": 0,
+        "senha": senha
     }
 
     pessoas.append(pessoa)
@@ -68,6 +74,21 @@ def cadastrar_usuario():
 
     print("Você foi cadastrado, pode prosseguir")
     print("Compre os tokens com esse dinheiro!")
+
+def entrar_usuario():
+    global usuario_atual
+
+    usuario = input("Digite o nome da sua conta: ")
+    senha = input("Digite sua senha: ")
+
+    for pessoa in pessoas:
+        if pessoa["usuario"] == usuario and pessoa["senha"] == senha:
+            usuario_atual = pessoa
+            print("Entrou na conta com sucesso!")
+            return
+
+    print("Usuário ou senha incorretos")
+
 
 def adicionar_dinheiro(pessoa):
     dinheiro = float(input("Quantidade de dinheiro que deseja adicionar: "))
@@ -149,21 +170,21 @@ def saldo_total(pessoa):
 def show_menu():
     print("\n=== Sistema Fliperama ===")
     print("1 - Cadastrar Usuário")
-    print("2 - Adicionar Dinheiro")
-    print("3 - Comprar Tokens")
-    print("4 - Quantidade de Tokens")
-    print("5 - Horas Jogaveis")
-    print("6 - Jogos Disponiveis")
-    print("7 - Saldo Total")
-    print("8 - Sair")
+    print("2 - Entrar na Conta")
+    print("3 - Adicionar Dinheiro")
+    print("4 - Comprar Tokens")
+    print("5 - Quantidade de Tokens")
+    print("6 - Horas Jogaveis")
+    print("7 - Jogos Disponiveis")
+    print("8 - Saldo Total")
+    print("9 - Sair")
 
 def main():
-
     load_data()
 
     global usuario_atual
     if len(pessoas) > 0:
-        usuario_atual = pessoas[-1] 
+        usuario_atual = pessoas[-1]
 
     while True:
         show_menu()
@@ -172,36 +193,38 @@ def main():
         if option == "1":
             cadastrar_usuario()
         elif option == "2":
-            if usuario_atual is None:
-                print("Cadastre-se primeiro.")
-            else:
-                adicionar_dinheiro(usuario_atual)
+            entrar_usuario()
         elif option == "3":
             if usuario_atual is None:
-                print("Cadastre-se primeiro.")
+                print("Cadastre-se ou entre na sua conta primeiro.")
             else:
-                comprar_tokens(usuario_atual)
+                adicionar_dinheiro(usuario_atual)
         elif option == "4":
             if usuario_atual is None:
-                print("Cadastre-se primeiro.")
+                print("Cadastre-se ou entre na sua conta primeiro.")
             else:
-                quantidade_tokens(usuario_atual)
+                comprar_tokens(usuario_atual)
         elif option == "5":
             if usuario_atual is None:
-                print("Cadastre-se primeiro.")
+                print("Cadastre-se ou entre na sua conta primeiro.")
             else:
-                horas_jogaveis(usuario_atual)
+                quantidade_tokens(usuario_atual)
         elif option == "6":
             if usuario_atual is None:
-                print("Cadastre-se primeiro.")
+                print("Cadastre-se ou entre na sua conta primeiro.")
             else:
-                jogos_disponiveis(usuario_atual)
+                horas_jogaveis(usuario_atual)
         elif option == "7":
             if usuario_atual is None:
-                print("Cadastre-se primeiro.")
+                print("Cadastre-se ou entre na sua conta primeiro.")
+            else:
+                jogos_disponiveis(usuario_atual)
+        elif option == "8":
+            if usuario_atual is None:
+                print("Cadastre-se ou entre na sua conta primeiro.")
             else:
                 saldo_total(usuario_atual)
-        elif option == "8":
+        elif option == "9":
             print("Você saiu com êxito")
             break
         else:
